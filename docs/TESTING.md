@@ -1,6 +1,6 @@
-# Release checks · v1.1.0
+# Release checks · v1.1.1
 
-　　本次在 Windows 上用 Python 3.13 测试。数值检查针对示例定义，不能替代论文作者对方法和数据的确认。下列命令应在技能目录中执行，输出保存在外部目录。
+　　本次更新了文档和演示视频。技能包、示例包和离线剖面与 1.1.0 版逐字节相同。下表保留原版本在 Windows 与 Python 3.13 下的测试结果。数值检查针对示例定义，不能替代论文作者对方法和数据的确认。下列命令应在技能目录中执行，输出保存在外部目录。
 
 | Check | Observed on the release workstation |
 |---|---|
@@ -27,6 +27,10 @@ python scripts/studio.py build shell --out ../checks/shell --pptx --strict
 python scripts/studio.py build coating --out ../checks/coating --pptx --strict
 ~~~
 
-The editorial checks flag candidates. They cannot validate physical measurements, the scientific interpretation or compliance with a venue. Results on other devices, font environments and slide applications can differ. The 36-second film uses a separate animation pass with 181 traced shell views and 241 particle views. The command-line recipes deliver still illustrations. Mip-NeRF and the inverse opal are additional film studies outside the twelve downloadable examples.
+The editorial checks flag candidates. They cannot validate physical measurements, the scientific interpretation or compliance with a venue. Results on other devices, font environments and slide applications can differ. The v1.1.1 update changes documentation and media. The skill ZIP, examples ZIP and standalone section are byte-for-byte identical to v1.1.0. The table records the checks on that build.
+
+## Comparison videos
+
+Both 36-second videos run at 1920 × 1080 and 60 fps. We decoded all 2,160 frames of each H.264 file, checked the AAC stereo track at 48 kHz, and reviewed frames from all seven comparisons. The silent WebP previews contain 288 frames each. The [case notes](COMPARISONS.md) distinguish source excerpts, schematic assumptions and additional inverse opal studies. The command-line recipes deliver still illustrations.
 
 [Home](../README.md) · [中文说明](../README.zh-CN.md)
