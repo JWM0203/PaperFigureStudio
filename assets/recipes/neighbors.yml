@@ -1,0 +1,17 @@
+title: "一跳邻域的特征聚合"
+canvas: [252,83]
+source: "Arithmetic demonstration. Input features are toy values. The output is the componentwise mean of the three neighboring vectors."
+elements:
+  - {"kind":"graph","id":"graph","nodes":[[36,36,"warm"],[19,24],[48,15],[47,52],[11,45,"faint"],[28,60,"faint"],[65,31,"faint"],[28,10,"faint"]],"links":[[0,1],[0,2],[0,3],[3,5],[4,1],[1,7],[6,2],[6,3],[7,2],[5,4]],"radius":3.6}
+  - {"kind":"arrow","id":"map","points":[[73,36],[91,36]],"head":3.7}
+  - {"kind":"matrix","id":"feat-0","at":[98,14],"size":[42,10],"values":[[0.12,0.84,0.55,0.77,0.14]],"gap":0.64}
+  - {"kind":"matrix","id":"feat-1","at":[98,31],"size":[42,10],"values":[[0.54,0.2,0.82,0.65,0.33]],"gap":0.64}
+  - {"kind":"matrix","id":"feat-2","at":[98,48],"size":[42,10],"values":[[0.88,0.48,0.15,0.25,0.83]],"gap":0.64}
+  - {"kind":"line","id":"join-0","points":[[143,19],[150,19],[163,36]],"color":"cold","width":0.73}
+  - {"kind":"line","id":"join-1","points":[[143,36],[163,36]],"color":"cold","width":0.73}
+  - {"kind":"line","id":"join-2","points":[[143,53],[150,53],[163,36]],"color":"cold","width":0.73}
+  - {"kind":"arrow","id":"pool","points":[[163,36],[188,36]],"color":"cold","head":3.6}
+  - {"kind":"matrix","id":"pooled","at":[193,31],"size":[44,10],"values":[[0.5133333333333333,0.5066666666666667,0.5066666666666667,0.5566666666666666,0.43333333333333335]],"gap":0.65,"color":"warm"}
+  - {"kind":"label","id":"center-label","at":[34,74],"text":"目标节点","size":7.5,"color":"warm"}
+  - {"kind":"label","id":"row-label","at":[119,74],"text":"每行对应一个邻居","size":7.5,"color":"quiet"}
+  - {"kind":"label","id":"pool-label","at":[215,74],"text":"按列求均值","size":7.5,"color":"warm"}

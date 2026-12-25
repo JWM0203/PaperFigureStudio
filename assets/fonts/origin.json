@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/xzx34/PaperDraw/tree/a35dad39ad33a7f6e1b14fcfeea69d45e2c4a09d/fonts",
+  "sha256": {
+    "fonts/Lexend-Bold.ttf": "c0c884a2708fc3ac35fb0d1e09ca9b1350915ba02d1204a64003130feb16ecbf",
+    "fonts/Lexend-OFL.txt": "5da8505887d0fa7fe963445fd58852707fda34adfeb65af25c99d152bab285bd",
+    "fonts/Lexend-Regular.ttf": "f7b241bd0d408e51d3a413f1a8a60a0b99a0dead9b1e9b7eda9a527404785bdb",
+    "fonts/Lexend-SemiBold.ttf": "87054a6416fd08a78901726b14a4271795030b3ad4b0850f02116a98c0011ebf",
+    "fonts/RobotoSerif-Bold.ttf": "ccd905c594cbb193bbb097d7abf578fca9ff1c933dd110a36100092c133ad81f",
+    "fonts/RobotoSerif-BoldItalic.ttf": "9d4bfb472392c81d784beee82df3dbb324dd239bb2982b732ae14ecd96e7227e",
+    "fonts/RobotoSerif-Italic.ttf": "8ee8df3627dcd8bcb2417843e823314fe79fa913bf2d58a2b26f652cee136954",
+    "fonts/RobotoSerif-OFL.txt": "34dbfbb43e0b4fdeef445d77b9ac0b988e5ad7a9bbf16808c97b66c66d51f553",
+    "fonts/RobotoSerif-Regular.ttf": "f50a93cf30c6a62251141be08bd1a444f05fe31841ceed8dd5358d9fa12bebe4",
+    "fonts/RobotoSerif-SemiBold.ttf": "177116eb669285c81707d56701bd244ec5719e16f780bd404e921fab571d0e08"
+  }
+}

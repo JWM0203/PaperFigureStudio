@@ -1,0 +1,5 @@
+# Install in addition to requirements.txt. Tested with Python 3.13 x64.
+mitsuba==3.10.0
+drjit==1.6.0
+scipy>=1.13
+shapely>=2.0

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'">
+<title>科研绘图工作室　离线编辑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d40;background:#f3f5f6;font:14px/1.55 'Microsoft YaHei','PingFang SC',sans-serif}
+header{padding:17px 3vw;display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid #cbd4da;flex-wrap:wrap}
+b{font-size:17px;letter-spacing:1px}small{color:#627583;font-size:12px}header small{flex:auto}
+button,select,input{font:inherit;border:1px solid #b3c2cc;border-radius:2px;padding:6px 10px;color:inherit;background:white}
+button,select,input[type=color]{cursor:pointer}button:hover{border-color:#133e60;color:#13649a}
+button.primary{background:#17486b;border-color:#17486b;color:white}button:disabled{opacity:.4;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1fr) 286px;min-height:calc(100vh - 71px)}
+article{padding:28px 3vw;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1{font:600 19px/1.3 Cambria,serif;margin:0}
+#paper{background:white;position:relative;overflow:auto;border:1px solid #d8dfe3;padding:14px}
+#paper svg{display:block;width:100%;height:auto;max-height:67vh;cursor:crosshair;overflow:hidden;user-select:none}
+#paper [data-role=label]{cursor:text}#paper [data-role=layer]{cursor:pointer}
+aside{padding:26px 23px;background:#fff;border-left:1px solid #cbd4da}
+h2{margin:0 0 15px;font-size:15px}label{display:block;margin:13px 0 5px;font-size:13px}
+select,input:not([type=checkbox]){width:100%;min-width:0}input[type=color]{height:34px;padding:3px}
+input[type=range],input[type=checkbox]{accent-color:#17486b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}hr{border:0;border-top:1px solid #d7e0e6;margin:23px 0 13px}
+p{margin:0;text-indent:2em}p.help{font-size:12px;color:#546879}
+#status{min-height:22px;color:#325978}#status.warn{color:#a34222}#mark{position:absolute;pointer-events:none;outline:1.2px dashed #ac4528;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:820px){main{grid-template-columns:1fr}aside{border:0;border-top:1px solid #cbd4da}header{gap:7px}header small{display:none}}
+</style>
+<header><b>科研绘图工作室</b><small>离线编辑　／　所有修改留在本机</small><button id="undo" disabled>撤销</button><button id="reset">还原</button><button id="json">保存可复现源文件</button><button id="download" class="primary">导出分层 SVG</button></header>
+<main>
+<article><h1 id="caption"></h1><div id="paper"><!--ART--><div id="mark" hidden></div></div>
+<div id="status"></div><p class="help">单击选中整层或文字，按住 Alt 单击可选单个格子。用方向键微移，按住 Shift 加快。移动后请核对连接线和标注。保存源文件后，可用同一技能重新生成 PDF、PNG 和演示文稿。</p></article>
+<aside><h2>对象与样式</h2>
+<label for="which">当前对象</label><select id="which"></select>
+<div id="words"><label for="content">文字内容</label><input id="content" autocomplete="off"></div>
+<div id="tint"><label for="color">颜色</label><input type="color" id="color"></div>
+<div class="pair"><div><label for="dx">水平位移（pt）</label><input type="number" step=".5" id="dx"></div><div><label for="dy">垂直位移（pt）</label><input type="number" step=".5" id="dy"></div></div>
+<label><input type="checkbox" id="hide"> 隐藏所选对象</label>
+<section id="layers"><hr><h2>整组网络层</h2><label for="stack">选择堆叠</label><select id="stack"></select>
+<label for="pitch">层间距　<output id="measure"></output></label><input type="range" min="2" max="44" step=".05" id="pitch">
+<label for="series">同类层统一换色</label><select id="series"></select>
+<label for="batch">分组颜色</label><input type="color" id="batch"></section>
+<hr><p class="help">图中编号对应源文件中的对象名。重新排版时优先改源文件。图稿使用内嵌西文字体，桌面软件若替换字形，可安装随包字体。</p></aside>
+</main>
+<script id="spec" type="application/json"><!--RECIPE--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), spec=JSON.parse($('spec').textContent);
+let svg=$('paper').querySelector('svg'), pristine=svg.cloneNode(true), changes={}, historyList=[], selected;
+const roleNames={layer:'网络层',label:'文字',connector:'连线',node:'节点',matrix:'矩阵',physical:'三维图',geometry:'形状',graph:'图结构'};
+const stacks=[...svg.querySelectorAll('g[data-role="stack"]')].filter(e=>e.children.length>1).map(e=>e.id);
+const byId=id=>svg.getElementById(id), opts=(s,k,v)=>s.add(new Option(v,k));
+const point=(id,delta)=>{changes[id]={...changes[id],...delta}};
+const channels=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function mix(c,t){
+  let end=channels(t>=0?'#ffffff':'#071521'),q=Math.min(1,Math.abs(t));
+  return '#'+channels(c).map((n,i)=>Math.round(n*(1-q)+q*end[i]).toString(16).padStart(2,'0')).join('');
+}
+function apply(node,d){
+  if(!node)return;
+  if(d.hide)node.setAttribute('display','none');else node.removeAttribute('display');
+  if(d.x||d.y)node.setAttribute('transform','translate('+(d.x||0)+' '+(d.y||0)+')');
+  else node.removeAttribute('transform');
+  if(d.text!=null&&node.tagName==='text')node.textContent=d.text;
+  if(d.color){
+    if(node.dataset.role==='layer')node.dataset.color=d.color;
+    let parts=node.tagName==='g'?node.querySelectorAll('[fill]'):[node];
+    parts.forEach(el=>{
+      const c=d.color;
+      if(el.hasAttribute('data-tone')&&!d.flat){
+        el.setAttribute('fill',mix(c,+el.dataset.tone));
+        if(el.hasAttribute('stroke'))el.setAttribute('stroke',mix(c,el.parentNode.id.endsWith('-side')?.47:.87));
+      } else {
+        if(el.getAttribute('fill')!=='none')el.setAttribute('fill',c);
+        if(el.hasAttribute('stroke')&&(el.getAttribute('fill')==='none'||el.id.endsWith('-base')))el.setAttribute('stroke',c);
+      }
+    })
+  }
+}
+function update(){
+  for(let [id,d] of Object.entries(changes).sort((a,b)=>Number(!!a[1].flat)-Number(!!b[1].flat)))apply(byId(id),d);
+  const b=svg.getBBox(),v=svg.viewBox.baseVal;
+  const clip=b.x<0||b.y<0||b.x+b.width>v.width||b.y+b.height>v.height;
+  $('status').className=clip?'warn':'';
+  $('status').textContent=clip?'有对象超出画布，请缩小间距或移动对象。':'图幅 '+(v.width*25.4/72).toFixed(1)+' × '+(v.height*25.4/72).toFixed(1)+' 毫米　　已调整 '+Object.keys(changes).length+' 个对象';
+  $('download').disabled=clip;
+  $('undo').disabled=!historyList.length;
+  mark();
+}
+function mark(){
+  let s=byId(selected),m=$('mark');if(!s||!s.getClientRects().length){m.hidden=true;return}
+  let b=s.getBoundingClientRect(),p=$('paper').getBoundingClientRect();
+  m.hidden=false;
+  Object.assign(m.style,{left:b.x-p.x-1+'px',top:b.y-p.y-1+'px',width:b.width+'px',height:b.height+'px'})
+}
+function select(id){
+  const obj=byId(id);if(!obj)return;
+  selected=id;
+  if(![...$('which').options].some(e=>e.value===id))opts($('which'),id,id);
+  $('which').value=id;
+  let d=changes[id]||{};
+  $('words').hidden=obj.tagName!=='text';
+  $('content').value=obj.tagName==='text'?obj.textContent:'';
+  $('tint').hidden=obj.dataset.role==='physical';
+  let item=obj.tagName==='g'?obj.querySelector('[fill]'):obj;
+  let clr=item?.getAttribute('fill');
+  $('color').value=d.color||obj.dataset.color||(clr&&clr!=='none'?clr:item?.getAttribute('stroke'))||'#192b38';
+  $('dx').value=d.x||0;$('dy').value=d.y||0;$('hide').checked=!!d.hide;
+  mark();
+}
+function remember(){historyList.push(JSON.stringify(changes));if(historyList.length>60)historyList.shift()}
+function change(d){remember();point(selected,d);update()}
+function redraw(){
+  let x=pristine.cloneNode(true);svg.replaceWith(x);svg=x;update();select(selected);pickStack()
+}
+function save(name,data,type){
+  let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));
+  a.download=name;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+$('caption').textContent=spec.title;
+for(let o of svg.querySelectorAll('g[data-role],text')){
+  if(o.tagName==='text'){opts($('which'),o.id,'文字　'+o.textContent);continue}
+  if(!roleNames[o.dataset.role]||o.dataset.role==='label')continue;
+  opts($('which'),o.id,roleNames[o.dataset.role]+'　'+o.id);
+}
+$('paper').addEventListener('click',e=>{
+  let q=e.target.closest('text')||(e.altKey&&e.target.closest('polygon'))||e.target.closest('g[data-role="layer"],g[data-role="matrix"],g[data-role="connector"],g[data-role="node"],g[data-role="physical"],g[data-role="graph"],g[data-role="geometry"]');
+  if(q)select(q.id)
+});
+$('which').onchange=e=>select(e.target.value);
+$('content').oninput=e=>change({text:e.target.value});
+$('color').oninput=e=>change({color:e.target.value,flat:byId(selected).tagName!=='g'});
+$('hide').onchange=e=>change({hide:e.target.checked});
+$('dx').oninput=e=>change({x:+e.target.value});$('dy').oninput=e=>change({y:+e.target.value});
+$('undo').onclick=()=>{if(historyList.length){changes=JSON.parse(historyList.pop());redraw()}};
+$('reset').onclick=()=>{remember();changes={};redraw()};
+$('download').onclick=()=>{
+  const copy=svg.cloneNode(true);copy.querySelectorAll('[display="none"]').forEach(el=>el.remove());
+  save('edited.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(copy),'image/svg+xml')
+};
+$('json').onclick=()=>save('edited.json',JSON.stringify({...spec,edits:[...(spec.edits||[]),changes]},null,2),'application/json');
+const layers=()=>[...byId($('stack').value).children].sort((a,b)=>+a.dataset.index-b.dataset.index);
+function palette(){let sample=layers().find(o=>o.dataset.series===$('series').value);$('batch').value=sample.dataset.color}
+function pickStack(){
+  if(!stacks.length)return;
+  let g=byId($('stack').value),all=layers(),pitch=+g.dataset.pitch;
+  $('pitch').max=Math.max(44,2*pitch);
+  $('pitch').value=pitch+(changes[all[1].id]?.x||0)-(changes[all[0].id]?.x||0);
+  $('measure').textContent=$('pitch').value+' pt';$('series').replaceChildren();
+  [...new Set(all.map(o=>o.dataset.series))].forEach(x=>opts($('series'),x,x));palette()
+}
+$('layers').hidden=!stacks.length;
+stacks.forEach(x=>opts($('stack'),x,x));pickStack();
+$('stack').onchange=pickStack;$('series').onchange=palette;
+$('batch').oninput=e=>{remember();layers().filter(o=>o.dataset.series===$('series').value).forEach(o=>point(o.id,{color:e.target.value}));update();select(selected)};
+$('pitch').oninput=e=>{
+  remember();let t=+e.target.value,all=layers(),p=+byId($('stack').value).dataset.pitch;
+  all.forEach((o,i)=>point(o.id,{x:(i-(all.length-1)/2)*(t-p)}));
+  $('measure').textContent=t+' pt';update();select(selected)
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,button'))return;
+  let u=e.shiftKey?3:.5,d=changes[selected]||{},delta={ArrowLeft:[-u,0],ArrowRight:[u,0],ArrowUp:[0,-u],ArrowDown:[0,u]}[e.key];
+  if(delta){e.preventDefault();change({x:(d.x||0)+delta[0],y:(d.y||0)+delta[1]});select(selected)}
+});
+window.addEventListener('resize',mark);document.fonts.ready.then(()=>{update();select(stacks.length?layers()[0].id:$('which').value)});
+</script></html>
