@@ -2,38 +2,40 @@
 
 # Paper Figure Studio
 
-**Editable scientific figures for papers and presentations.**
+**An open-source skill for drawing mechanisms, neural architectures and 3D cutaways.**
 
 [![Release](https://img.shields.io/github/v/release/JWM0203/PaperFigureStudio?style=flat-square&color=0966a7)](https://github.com/JWM0203/PaperFigureStudio/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-12688e?style=flat-square)](scripts/requirements.txt)
 [![MIT](https://img.shields.io/badge/Code-MIT-158175?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/JWM0203/PaperFigureStudio?style=flat-square&logo=github&color=1b4560)](https://github.com/JWM0203/PaperFigureStudio/stargazers)
 
-**English** · [简体中文](README.zh-CN.md) · [Try one figure](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/Edit-a-layer.html) · [11 examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/PaperFigureStudio-examples-v1.0.0.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/paper-figure-studio-v1.0.0.zip)
+**English** · [简体中文](README.zh-CN.md) · [Explore a cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/Silicon-section.html) · [12 examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/PaperFigureStudio-examples-v1.1.0.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/paper-figure-studio-v1.1.0.zip)
 
-[![Watch the 36-second demo of layered vector editing and the rotating particle bed](docs/media/hero-en.png)](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/PaperFigureStudio-1.0.0-en.mp4)
+[![Watch shell assembly, particle shadows, spatial sampling and attention in 36 seconds](docs/media/hero-en.png)](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/PaperFigureStudio-1.1.0-en.mp4)
 
-[English film · 36 s](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/PaperFigureStudio-1.0.0-en.mp4) · [中文演示](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/PaperFigureStudio-1.0.0-zh-CN.mp4)
+[English film · 36 s](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/PaperFigureStudio-1.1.0-en.mp4) · [中文演示](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/PaperFigureStudio-1.1.0-zh-CN.mp4)
 
 </div>
 
-## Change layer six
+## How do you show two voids inside one particle?
 
-Download [Edit-a-layer.html](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/Edit-a-layer.html) and open the file in a desktop browser. The example includes its geometry and works offline, with no Python install. Its controls are in Chinese.
+An exploded view names the parts but changes their spacing. Close the shells, face the cut plane and trace one radius. The two gaps now appear on either side of the silica shell. The strip below the section carries the same sequence from center to surface.
 
-1. Click the sixth layer. Under **颜色** choose a color, then check **隐藏所选对象**. The layer behind it still has all its cells.
-2. Press **撤销** to undo. Drag **层间距** to adjust spacing or Alt-click to select one cell.
-3. Choose **导出分层 SVG** and **保存可复现源文件** to keep the drawing and the JSON recipe. Rebuild the JSON to produce a new PDF, PNG and PowerPoint slide.
+![A silicon core and two shells separated for inspection, then assembled in a frontal section](docs/media/shell.png)
 
-## What you can draw
+The [shell recipe](assets/recipes/shell.yml) constructs the walls, openings and cut edges with NumPy. Mitsuba 3 traces two orthographic views of the same five radii under area lights. The structure follows [Yang et al., Fig. 1a](https://doi.org/10.1038/srep10908). Radii, colors and display offsets are illustrative.
 
-The same figure model drives a local CLI, a standalone browser editor and an [agent skill](SKILL.md). A projection makes the front, top and side of each network layer editable. PowerPoint exports use native groups. The material workflow uses Mitsuba 3 to trace light through a separate 3D scene.
+[Download the single-file figure](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/Silicon-section.html) and open it in a desktop browser. The gallery also includes the scene parameters and trace records.
 
-### A branching model
+## Choose the view by the question
 
-![Two branches, network layers, weighted aggregation and a skip connection](docs/media/network.png)
+This [agent skill](SKILL.md) and local Python CLI support 2D diagrams, projected feature tensors and physically rendered materials. Start with the one relationship a reader needs to see. Keep the context fixed around it. Check that the relationship survives at column width.
 
-This example has 12 layers and 1,488 editable cells. The gray and blue stacks distinguish frozen and adapted blocks. The smaller branch joins the main path at the output. Cell tones are illustrative.
+### What changes when the window shifts?
+
+![An outlined window crosses four regions while the original grid stays fixed](docs/media/swin.png)
+
+Keep the original regions in place and shift the outline two cells in each direction. The new window draws from all four regions. This simplified grid accompanies the architecture in [Liu et al., Swin Transformer](https://arxiv.org/abs/2103.14030).
 
 ### From a head to the computation
 
@@ -53,11 +55,13 @@ The second trial returns to the correct desk. The drawing condenses the ALFWorld
 
 The main bed contains 432 spheres and seven faceted grains. A second scene models the interface. The release includes coordinates, meshes and rendering parameters. Rendered panels are raster images. Labels, arrows and callouts remain separate vectors. The dimensions and colors are illustrative.
 
-[Browse all eleven examples and their sources](docs/GALLERY.md)
+The film also features [Mip-NeRF sampling](https://arxiv.org/abs/2103.13415) and [inverse opal cavities](https://doi.org/10.1021/acsami.4c10831) as additional studies outside the download.
+
+[Browse all twelve examples and their sources](docs/GALLERY.md)
 
 ## Use with an agent
 
-Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.0.0/paper-figure-studio-v1.0.0.zip) under the project’s skills folder so that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Keep the folder name. Install the dependencies below in the interpreter your agent uses. The engine also runs directly from a clone.
+Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.0/paper-figure-studio-v1.1.0.zip) under the project’s skills folder so that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Keep the folder name. Install the dependencies below in the interpreter your agent uses. The engine also runs directly from a clone.
 
 > Use $paper-figure-studio to show how my two branches merge. Read the attached methods and caption. Preserve tensor dimensions. Highlight the auxiliary branch, put dimensions beside their layers and keep this as one continuous figure. Give me SVG, PDF, PPTX, an offline editor and the recipe. Tell me which values are illustrative.
 
@@ -84,13 +88,16 @@ python -B scripts/selftest.py ../figures/smoke
 
 ### Optional GPU route
 
-The core diagram templates and native slide export run on CPU. For the physical recipe and optional per-cell light baking, use a compatible NVIDIA GPU and driver. Run the actual CUDA trace before building. Inspect the device report and probe image.
+The core diagram templates and native slide export run on CPU. For physical recipes and optional per-cell light baking, use a compatible NVIDIA GPU and driver. Run the actual CUDA trace before building. Inspect the device report and probe image.
 
 ~~~bash
 python -m pip install -r scripts/requirements-gpu.txt
 python scripts/studio.py doctor --gpu ../figures/probe
+python scripts/studio.py build shell --out ../figures/shell --pptx --strict
 python scripts/studio.py build coating --out ../figures/coating --pptx --strict
 ~~~
+
+If you change the radii, update the leaders and radial strip to match. See the [geometry notes](references/physical.md).
 
 ## Editing and limits
 

@@ -1,4 +1,4 @@
-# Two uses of physical light transport
+# Physical rendering for scientific figures
 
 ## Runtime and evidence
 
@@ -19,6 +19,20 @@ Use `--bake` with a stack recipe or the shortcut. `bake.py` inverts the orthogra
 Look at `bake/<stack>.png` and compare its silhouette to the overlaid vector cells. `bake/bake.json` records sampled and fallback counts. `source.json` stores the same swatches for GPU-free replay. Change a stack, seed, lighting or palette and run `--bake` again, or remove `baked` to return to purely analytic colors. The editor can change color without recomputing illumination. Replicate a changed lighting environment by tracing again. Avoid claiming that the final cell fills are a continuous radiance field.
 
 Optional recipe `studio_light` keys are `ambient`, `draft` and `final` arrays of pixels per point and samples per pixel, and `lights` as arrays of relative position, two half-sizes and scalar radiance. Defaults are 4 px/pt at 16 spp and 9 px/pt at 96 spp. Avoid making the thinnest face narrower than a few sampled pixels.
+
+## Inspecting two voids in a spherical particle
+
+Use `shell` to explain structure from the center outward. The exploded view identifies the three parts. The concentric section is the reference for their spacing. Follow the [source structure](https://doi.org/10.1038/srep10908) for the silicon core, two voids, silica and carbon. Radii, materials and lighting in this recipe are schematic.
+
+~~~bash
+python scripts/studio.py init shell ../silicon.yml
+python scripts/studio.py build ../silicon.yml --draft --strict --out ../first-view
+python scripts/studio.py build ../silicon.yml --strict --pptx --out ../final-view
+~~~
+
+Both scenes use `kind: shell`. The five positive, increasing `radii` define the core surface, silica inner and outer faces, then the carbon inner and outer faces. Void widths are the second minus the first and the fourth minus the third. The two `offsets` are incremental display separations along the normalized opening `axis`. Keep them zero in the concentric view. The `target` and `field_width` set an orthographic camera facing along +Y. The small rounded lips improve visibility on the cut planes. Material entries list base color, metallic, specular and roughness. A fixed seed and the same geometry support comparisons across views.
+
+If changing the radii, reposition **both** the leaders and all five spans of the strip. These annotations are explicit drawing coordinates. They do not update automatically. Set each strip boundary to the strip origin plus strip width times radius divided by the outer radius. Verify that the marker centers sit inside the intended gaps. Compare `scenes/*/trace.json` with the rendered views and inspect the final PDF at target width. The render records the actual camera, offsets, void widths, sample count and variant. The scene files can be regenerated from the recipe.
 
 ## Physical plates: granular layers, films and contacts
 

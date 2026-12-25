@@ -226,7 +226,12 @@ def compile_recipe(cfg, dest, draft=False, reuse=False, bake=False):
     for name, c in cfg.get("scenes", {}).items():
         import json
 
-        from physical import render
+        if c.get("kind", "bed") == "shell":
+            from section import render
+        elif c.get("kind", "bed") == "bed":
+            from physical import render
+        else:
+            raise ValueError("Unknown scene kind for " + name)
 
         path = dest / "scenes" / ident(name)
         if reuse:

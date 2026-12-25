@@ -1,4 +1,4 @@
 interface:
   display_name: "科研绘图工作室"
-  short_description: "绘制可编辑网络层、计算机论文架构图与真实三维科研插图"
-  default_prompt: "请用 $paper-figure-studio 按我的论文内容绘图，输出分层 SVG、嵌字 PDF、高清 PNG 和可复现的源文件。"
+  short_description: "用机制图、网络架构图与真实三维剖面解释论文中的关键关系"
+  default_prompt: "请用 $paper-figure-studio 阅读我的方法与图注，先确定读者应当看懂的关键关系，再选择视角、绘制图稿并按投稿尺寸检查。请交付成图、可复现源文件与示意范围说明。"

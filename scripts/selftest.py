@@ -7,13 +7,32 @@ from zipfile import ZipFile
 
 import numpy as np
 from review import inspect_pdf, inspect_svg, review_structure
+from section import geometry, hemisphere
 from studio import generate, load_recipe
 
 
 def check(dest):
-    for name in ("network", "neighbors", "coating", "attention"):
+    for name in ("network", "neighbors", "coating", "attention", "shell"):
         scan = review_structure(load_recipe(name))
         assert not scan["panel_candidates"] and not scan["heading_candidates"], (name, scan)
+    views = load_recipe("shell")["scenes"]
+    r, axis, centers = geometry(views["section"])
+    exploded_r, direction, spread = geometry(views["pieces"])
+    assert np.allclose(r, exploded_r) and np.allclose(centers, 0)
+    assert np.all(np.diff(spread @ direction) > 0)
+    assert np.allclose([r[1] - r[0], r[3] - r[2]], [0.152, 0.146])
+    for inner, outer in (r[1:3], r[3:5]):
+        v, f, n = hemisphere(centers[0], axis, inner, outer, 48)
+        assert np.isfinite(v).all() and np.allclose(np.linalg.norm(n, axis=1), 1)
+        a, b, c = v[f].transpose(1, 0, 2)
+        assert np.all((np.cross(b - a, c - a) * n[f[:, 0]]).sum(axis=1) > 0)
+    for bad in ({"radii": [1, 2, 2, 4, 5]}, {"axis": [0, 0, 0]}, {"offsets": [-1, 2]}):
+        try:
+            geometry({**views["section"], **bad})
+        except ValueError:
+            continue
+        raise AssertionError(bad)
+    print("PASS: section gaps, offsets, mesh normals and invalid geometry")
     probe = {
         "elements": [
             {"kind": "label", "role": "math", "text": "b", "id": "coefficient"},

@@ -6,6 +6,18 @@ Write an internal one-line brief with the reader, action, comparison, and exact 
 
 Plan the family of figures together. Establish the main method figure's nouns, color roles, abbreviations and type once. Use the same encoding in the ablation, error analysis and appendix. Give later figures different jobs. A few precise values can be a table. A tall full-width architecture often improves when an auxiliary branch moves below the trunk.
 
+## Choose the view by the question
+
+| Question | What to hold fixed | What to draw | Final check |
+|---|---|---|---|
+| Which cells can now interact? | Cell positions and each original region's color | Shift only the window outline. If the method uses masking, show excluded pairs where relevant. | Can a reader point to cells from two previously separate regions? |
+| How does a head compute its output? | One head's accent across scales | Lead from that head to the score, mask, normalization and value weighting. | Trace one row and verify its output. Mark any simplified numbers as illustrative. |
+| What changed after feedback? | Environment and task | Align the two trajectories, name the observation on the return path, show the changed action. | Hide the feedback text. If either trajectory could be inferred, restore the smallest decisive observation. |
+| Where are both cavities? | Core, shell radii and colors | Separate parts in one view, section the assembled object along the same axis in another. Use a radius strip for layer order. | Compare the strip, section and dimension list. Never measure gaps from an exploded view. |
+| Which particles touch? | Centers, radii and camera | Use real occlusion, broad sources and contact shadows. Validate distances numerically. | A shadow describes depth. It cannot establish physical contact on its own. |
+
+Before export, read the draft once with all text hidden, once in grayscale and once at its final printed width. Repair hierarchy with scale and alignment. Restore a label where geometry leaves a specific ambiguity. Crop dead margins only after checking the bounding boxes of leaders, subscripts and marks.
+
 ## When a panel earns its place
 
 1. Start with the action. Draw an uninterrupted route through inputs, transformations, returns and outputs. Branches, depth changes, sequential operations, magnified details and before/after states alone do not require lettered panels. A leader, shared scale, repeated mark or change of direction often expresses the relationship.

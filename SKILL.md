@@ -1,11 +1,15 @@
 ---
 name: paper-figure-studio
-description: "Design, redraw, audit and actually render scientific figures from papers, sketches, data or reference images. Use for PaperDraw-style CS Figure 1, flat algorithm diagrams, editable vector neural network layers and feature tensors, manuscript plots, or physically rendered 3D materials and interfaces. Trigger on 科研绘图、论文主图、去 AI 味、网络层、可编辑 SVG 或 PPTX、三维科研插图、Mitsuba、科研图复刻. Supports local SVG, PDF, PNG, native PowerPoint groups and offline editing."
+description: "Design, redraw, audit and actually render scientific figures from papers, sketches, data or reference images. Use for PaperDraw-style CS Figure 1, architecture diagrams, reasoning traces, neural networks, mathematical operations, manuscript plots, or physically rendered 3D cutaways and interfaces. Trigger on 科研绘图、论文主图、去 AI 味、网络层、可编辑 SVG 或 PPTX、三维科研插图、Mitsuba、科研图复刻. Supports local SVG, PDF, PNG, native PowerPoint groups and offline editing."
 ---
 
 # Paper Figure Studio
 
 Produce the requested figure and editable sources. Work locally. Write into the user's figure directory and keep the installed skill read-only. Use the user's language for explanations and the manuscript's language for visible labels. If the request is only a critique, give a specific diagnosis and stop at the requested scope.
+
+## Decide what the reader needs to see
+
+Describe a visible difference a reader should be able to point to. Pick the view that exposes it. Align repeated states to reveal the change, expand one operation to show its internal calculation, or section a solid to reveal hidden geometry. Allocate space in proportion to the scientific contribution. Keep marks that carry evidence when reducing the figure to print size. Check again at thumbnail size for hierarchy.
 
 ## Start with one figure
 
@@ -21,6 +25,7 @@ Removing a heading should preserve information density. Replace generic long arr
 | --- | --- | --- |
 | Follow a computation or see why a method works | `attention`, `neighbors` | Use aligned 2D marks, a worked row, nodes or masks. |
 | Track channels, depth, frozen vs updated blocks, residual paths | `network` or `stack` | Use occluding orthographic slabs with editable cells. Add `--bake` for physical lighting. |
+| Locate a core, two cavities and the shell between them | `shell` | Pair an exploded view with a frontal section from the same radii. Trace center to surface. |
 | Inspect packing, contact or a material interface | `coating` | Build independent solids and trace light in Mitsuba. Retain vector annotations. |
 | Compare supplied measurements or intervals | `xy`, `intervals` | Draw points or intervals on calibrated axes. Label series directly. |
 | Mix methods, data and materials | One recipe with several primitive types | Reserve depth for the part that needs it. Establish shared baselines and a common type scale. |

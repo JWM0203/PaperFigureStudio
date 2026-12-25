@@ -1,0 +1,67 @@
+title: Two voids in a silicon anode
+source: "Structure after Yang et al., Scientific Reports 5, 10908 (2015), Fig. 1a. https://doi.org/10.1038/srep10908 . Schematic radii, cut faces, colors and display offsets. No measured dimensions. Parts are separated for inspection."
+canvas: [504,239]
+scenes:
+  pieces: &sample
+    kind: shell
+    seed: 307
+    radii: [0.455,0.607,0.732,0.878,1.0]
+    axis: [0.79,-0.51,0.34]
+    offsets: [1.06,1.02]
+    target: [0.56,-0.38,0.17]
+    field_width: 3.4
+    env: [0.30,0.36,0.43]
+    materials:
+      silicon: [[0.89,0.235,0.038],0.55,0.44,0.315]
+      silica: [[0.048,0.445,0.438],0.31,0.53,0.285]
+      carbon: [[0.023,0.061,0.10],0.41,0.46,0.285]
+    lights:
+      - [[-2.6,-3.8,4.2],[1.24,2.4],[5.45,5.05,4.33]]
+      - [[3.1,-1.9,1.8],[0.66,2.45],[2.32,2.76,3.17]]
+      - [[0.08,1.6,3.9],[2.16,0.56],[3.92,4.66,5.75]]
+      - [[-0.7,-1.8,-3.7],[2.1,0.52],[0.98,1.18,1.52]]
+    draft: [858,624,36]
+    final: [2376,1728,144]
+  section:
+    <<: *sample
+    axis: [0,-1,0]
+    offsets: [0,0]
+    target: [0,0,0]
+    field_width: 2.20
+    draft: [600,600,48]
+    final: [1536,1536,144]
+elements:
+  - {kind: physical, id: parts, scene: pieces, at: [3,21], width: 278}
+  - {kind: physical, id: concentric, scene: section, at: [318,5], width: 179}
+  - {kind: line, id: carbon-halo, points: [[52,79],[32,34],[12,34]], color: paper, width: 1.9}
+  - {kind: line, id: carbon-link, points: [[52,79],[32,34],[12,34]], color: ink, width: 0.62}
+  - {kind: circle, id: carbon-ref, at: [52,79], radius: 1.35, fill: paper, stroke: ink}
+  - {kind: label, id: carbon-name, at: [12,24], text: Carbon shell, align: left, size: 9}
+  - {kind: line, id: core-halo, points: [[242,98],[263,128],[281,128]], color: paper, width: 1.85}
+  - {kind: line, id: core-link, points: [[242,98],[263,128],[281,128]], color: ink, width: 0.62}
+  - {kind: circle, id: core-ref, at: [242,98], radius: 1.35, fill: paper, stroke: ink}
+  - {kind: label, id: core-name, at: [281,138], text: Si core, align: right, size: 9}
+  - {kind: line, id: silica-halo, points: [[179,149],[197,187],[216,187]], color: paper, width: 1.85}
+  - {kind: line, id: silica-link, points: [[179,149],[197,187],[216,187]], color: ink, width: 0.62}
+  - {kind: circle, id: silica-ref, at: [179,149], radius: 1.35, fill: paper, stroke: ink}
+  - {kind: label, id: silica-name, at: [220,187], text: 'SiO_{2} shell', align: left, size: 9}
+  - {kind: line, id: inner-halo, points: [[378,126],[343,181],[319,181]], color: paper, width: 1.85}
+  - {kind: line, id: inner-link, points: [[378,126],[343,181],[319,181]], color: ink, width: 0.62}
+  - {kind: circle, id: inner-ref, at: [378,126], radius: 1.35, fill: paper, stroke: ink}
+  - {kind: label, id: inner-name, at: [319,191], text: Inner void, align: left, size: 8.5}
+  - {kind: line, id: outer-halo, points: [[452,142],[474,181],[495,181]], color: paper, width: 1.85}
+  - {kind: line, id: outer-link, points: [[452,142],[474,181],[495,181]], color: ink, width: 0.62}
+  - {kind: circle, id: outer-ref, at: [452,142], radius: 1.35, fill: paper, stroke: ink}
+  - {kind: label, id: outer-name, at: [495,191], text: Outer void, align: right, size: 8.5}
+  - {kind: polygon, id: core-bar, points: [[291,204],[384,204],[384,220],[291,220]], fill: '#c56528'}
+  - {kind: polygon, id: void-1, points: [[384,204],[415,204],[415,220],[384,220]], fill: pale}
+  - {kind: polygon, id: oxide-bar, points: [[415,204],[440,204],[440,220],[415,220]], fill: '#117373'}
+  - {kind: polygon, id: void-2, points: [[440,204],[470,204],[470,220],[440,220]], fill: pale}
+  - {kind: polygon, id: carbon-bar, points: [[470,204],[495,204],[495,220],[470,220]], fill: '#1c3247'}
+  - {kind: label, id: core-s, at: [337,212], text: Si, size: 8.4, color: paper}
+  - {kind: label, id: space-s, at: [399.5,212], text: void, size: 7.2}
+  - {kind: label, id: oxide-s, at: [427.5,212], text: 'SiO_{2}', size: 8.15, color: paper}
+  - {kind: label, id: space-t, at: [455,212], text: void, size: 7.2}
+  - {kind: label, id: carbon-s, at: [482.5,212], text: C, size: 8.4, color: paper}
+  - {kind: label, id: start, at: [291,229], text: Centre, align: left, size: 7.5, color: quiet}
+  - {kind: label, id: end, at: [495,229], text: Surface, align: right, size: 7.5, color: quiet}
