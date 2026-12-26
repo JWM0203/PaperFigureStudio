@@ -2,14 +2,24 @@
 
 # Paper Figure Studio
 
-**An open-source skill for drawing neural networks, agent behavior and 3D material structures.**
+**An open-source Codex skill for network diagrams, data plots and physically rendered 3D cutaways.**
 
 [![Release](https://img.shields.io/github/v/release/JWM0203/PaperFigureStudio?style=flat-square&color=0966a7)](https://github.com/JWM0203/PaperFigureStudio/releases/latest)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-12688e?style=flat-square)](scripts/requirements.txt)
 [![MIT](https://img.shields.io/badge/Code-MIT-158175?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/JWM0203/PaperFigureStudio?style=flat-square&logo=github&color=1b4560)](https://github.com/JWM0203/PaperFigureStudio/stargazers)
 
-**English** · [简体中文](README.zh-CN.md) · [Explore a cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html) · [12 examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-examples-v1.1.1.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip)
+**English** · [简体中文](README.zh-CN.md) · [Install](#install) · [Explore a cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html) · [12 examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-examples-v1.1.1.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip)
+
+</div>
+
+Give Codex a methods section, a sketch, a reference figure or a data table. Tell it what readers should notice first. [Paper Figure Studio](SKILL.md) lays out the figure at your target column width and exports PDF, SVG, high-resolution PNG and PowerPoint slides.
+
+For a paper that introduces a new branch, attach the methods section and try this prompt.
+
+> Use `$paper-figure-studio` to draw the main figure. Show the backbone in gray and highlight only the new branch. Put tensor shapes beside their layers and label each arrow with what it carries. Use English labels, span both columns and export PDF and PPTX.
+
+<div align="center">
 
 [![Compare the paper figures with a Swin-T redraw and two views of a silicon particle. Open the 36-second English video.](docs/media/compare/cover-en.png)](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-en.mp4)
 
@@ -26,41 +36,42 @@
 
 </details>
 
-## What should the reader notice first?
+## What you can draw
 
-Give [Paper Figure Studio](SKILL.md) a methods section, a reference figure or a sketch. Start with a question a reader should be able to answer from the drawing. That question determines what to keep fixed, what to enlarge and where to put labels.
+| Figure | What the skill does | Examples and guides |
+| --- | --- | --- |
+| Network architectures and attention | Shows depth with stacks of feature maps, marks branch points and merges, and expands a single attention head to explain the calculation. | [Swin Transformer](docs/media/swin.png) · [Multi-head attention](docs/media/multihead.png) |
+| Language models and agents | Aligns tokens with memory addresses or puts dialogue, actions and feedback on a shared timeline. | [PagedAttention](docs/media/paged.png) · [CAMEL](docs/media/camel.png) |
+| Experimental data | Plots your points, curves and intervals with units, log scales and bound markers. Saves the plotted values and their sources for review. | [Plot inputs and axes](references/recipes.md#plots) |
+| 3D structures and interfaces | Builds particles and shells in NumPy and traces contact shadows and occlusion in Mitsuba 3. One model can supply both an exploded view and a cross-section. A separate model can resolve a small interface. | [Silicon particle](docs/media/shell.png) · [Composite coating](docs/media/coating.png) |
 
-**Which regions can interact?** In [Swin Transformer](https://arxiv.org/abs/2103.14030v2), keep the grid fixed and slide the outline two cells along each axis. Four colors meet inside the new window. The row above preserves the four stages and their block counts. [Inspect the redraw](docs/media/swin.png).
+Vector figures and PPTX export run on CPU. Physical rendering requires a compatible NVIDIA GPU. Open the generated `edit.html` offline to adjust labels, positions and colors, then save the source for the next export.
 
-**Where are the two gaps?** Pulling a [silicon particle](https://doi.org/10.1038/srep10908) apart identifies the materials but changes the distances. A second view puts the shells back together. Follow one radius through the core, gap, silica, gap and carbon. The [recipe](assets/recipes/shell.yml) uses the same geometry for both views, with NumPy and Mitsuba 3. [Download the offline cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html). All dimensions are schematic.
+## Original figures and redraws
 
-## Follow one word through memory
+The skill keeps a continuous computation in one drawing. Labels sit beside the objects they explain. Alignment and arrows separate branches without nested boxes. Panel letters are reserved for views that need individual references.
 
 ![PagedAttention block translation in the paper and in a redraw with the two generated tokens in orange](docs/media/compare/paged.png)
 
-Find **brought** on the left of the redraw. Follow the orange line from logical block 2 to physical block 3. Keeping the word visible at both ends lets the reader check the address against [Kwon et al., Fig. 6](https://arxiv.org/abs/2309.06180v1). [Full-size redraw](docs/media/paged.png).
-
-## Show the decision that changed
+**Check a memory address.** One orange line connects *brought* to logical block 2 and physical block 3. [Kwon et al., Fig. 6](https://arxiv.org/abs/2309.06180v1) · [Full-size redraw](docs/media/paged.png)
 
 ![Reflexion feedback diagram beside two aligned attempts to inspect a mug under a desk lamp](docs/media/compare/reflexion.png)
 
-The agent first takes the mug away from the lamp. It remembers *where the lamp is* and goes straight to that desk on the next attempt. Putting the memory on the return arrow connects the loop in [Shinn et al., Fig. 2a](https://arxiv.org/abs/2303.11366v4) to the example in Fig. 5. [Full-size redraw](docs/media/reflexion.png).
-
-## Cut where the connection is hidden
+**See how memory changes a decision.** The two attempts line up. The return arrow records the lamp location, so readers can see how that memory guides the next action. [Shinn et al., Figs. 2a and 5](https://arxiv.org/abs/2303.11366v4) · [Full-size redraw](docs/media/reflexion.png)
 
 ![An array of template spheres and a front cut through the interconnected pores of the inverse opal](docs/media/compare/opal.png)
 
-The blue spheres and the cavities share their centers. Cutting the front row opens a sight line to the small windows between neighboring pores. [Compare the coating on both sides of one wall](docs/COMPARISONS.md#wall). The geometry illustrates [Hedrich et al., Fig. 1](https://doi.org/10.1021/acsami.4c10831). The openings and coating thicknesses are exaggerated for visibility.
+**Look beneath a surface.** The section exposes openings between neighboring pores. A [separate detail](docs/COMPARISONS.md#wall) shows the coating on both sides of a pore wall. Openings and film thicknesses are exaggerated for clarity. [Hedrich et al., Fig. 1](https://doi.org/10.1021/acsami.4c10831) · [3D modeling notes](references/physical.md)
 
-[See all seven pairs, including the CAMEL dialogue](docs/COMPARISONS.md) · [Browse 12 downloadable studies](docs/GALLERY.md) · [Drawing principles](references/design.md)
+[All seven comparisons](docs/COMPARISONS.md) · [Figure credits](docs/COMPARISONS.md#credits) · [12 reusable examples](docs/GALLERY.md) · [Drawing principles](references/design.md)
 
-The comparisons use selected excerpts from six papers and independent schematic redraws. The [source notes](docs/COMPARISONS.md#credits) identify the figures, changes and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms. The gallery includes the four computing studies and the silicon cutaway. The two inverse opal views are additional demonstrations.
+The comparisons draw on six papers, including the [Swin Transformer](https://arxiv.org/abs/2103.14030v2) and [silicon particle](https://doi.org/10.1038/srep10908) on the cover. The [silicon model](assets/recipes/shell.yml) uses schematic dimensions. The two inverse opal views are extra demonstrations in the videos and comparison gallery.
 
-## Use with an agent
+## Install
 
-Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip) under the project’s skills folder so that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Keep the folder name. Install the dependencies below in the interpreter your agent uses. The engine also runs directly from a clone.
+Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip) under the project’s `.agents/skills/` folder. Check that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Install the dependencies below in the Python environment Codex uses. You can also run the CLI directly from a clone.
 
-> Use $paper-figure-studio to show how my two branches merge. Read the attached methods and caption. Preserve tensor dimensions. Highlight the auxiliary branch, put dimensions beside their layers and keep this as one continuous figure. Give me SVG, PDF, PPTX, an offline editor and the recipe. Tell me which values are illustrative.
+To try an existing 3D figure, [download the offline cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html) and open it in your browser. You can inspect the rendered example without installing the renderer.
 
 ## Run the CLI
 
@@ -107,4 +118,4 @@ If you change the radii, update the leaders and radial strip to match. See the [
 
 ## Credits and license
 
-The design notes credit [PaperDraw](https://github.com/xzx34/PaperDraw) and two scientific-redrawing posts. See [sources and font origins](references/sources.md). Project code and original recipes are under the [MIT license](LICENSE). The included [Lexend](assets/fonts/Lexend-OFL.txt) and [Roboto Serif](assets/fonts/RobotoSerif-OFL.txt) files retain their SIL Open Font Licenses. For the paper figures shown here and in both videos, see the [figure credits and CC BY 4.0 terms](docs/COMPARISONS.md#credits). Other third-party materials retain their own terms.
+The design notes credit [PaperDraw](https://github.com/xzx34/PaperDraw) and two scientific-redrawing posts. See [sources and font origins](references/sources.md). Project code and original recipes are under the [MIT license](LICENSE). The included [Lexend](assets/fonts/Lexend-OFL.txt) and [Roboto Serif](assets/fonts/RobotoSerif-OFL.txt) files retain their SIL Open Font Licenses. For the paper figures shown here and in both videos, see the [figure credits](docs/COMPARISONS.md#credits) and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). Other third-party materials retain their own terms.
