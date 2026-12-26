@@ -1,4 +1,4 @@
-# Release checks · v1.1.1
+# Release checks · v1.1.2
 
 　　本次更新了文档和演示视频。技能包、示例包和离线剖面与 1.1.0 版逐字节相同。下表保留原版本在 Windows 与 Python 3.13 下的测试结果。数值检查针对示例定义，不能替代论文作者对方法和数据的确认。下列命令应在技能目录中执行，输出保存在外部目录。
 
@@ -27,10 +27,12 @@ python scripts/studio.py build shell --out ../checks/shell --pptx --strict
 python scripts/studio.py build coating --out ../checks/coating --pptx --strict
 ~~~
 
-The editorial checks flag candidates. They cannot validate physical measurements, the scientific interpretation or compliance with a venue. Results on other devices, font environments and slide applications can differ. The v1.1.1 update changes documentation and media. The skill ZIP, examples ZIP and standalone section are byte-for-byte identical to v1.1.0. The table records the checks on that build.
+The editorial checks flag candidates. They cannot validate physical measurements, the scientific interpretation or compliance with a venue. Results on other devices, font environments and slide applications can differ. The v1.1.2 update changes documentation and media. The skill ZIP, examples ZIP and standalone section are byte-for-byte identical to v1.1.0. The table records the checks on that build.
 
 ## Comparison videos
 
-Both 36-second videos run at 1920 × 1080 and 60 fps. We decoded all 2,160 frames of each H.264 file, checked the AAC stereo track at 48 kHz, and reviewed frames from all seven comparisons. The silent WebP previews contain 288 frames each. The [case notes](COMPARISONS.md) distinguish source excerpts, schematic assumptions and additional inverse opal studies. The command-line recipes deliver still illustrations.
+Both videos match the 60-second bilingual release masters. Each H.264 video has 3,600 frames at 1080 × 1920 and 60 fps, with a stereo 48 kHz AAC track. We decoded the full video and audio streams, matched all twelve segment openings to the corresponding source images and checked both covers. The two silent WebP previews run for 60 seconds each.
+
+The English and Chinese galleries each contain a 2160 × 2880 cover and twelve 2160 × 2880 comparison images. The image ZIPs also include source notes. We compared the PNG files and MP4s with the publication masters by SHA-256. The [comparison gallery](COMPARISONS.md) identifies schematics and unconfirmed sources. The [offline examples](GALLERY.md) are a separate collection.
 
 [Home](../README.md) · [中文说明](../README.zh-CN.md)

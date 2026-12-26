@@ -1,10 +1,10 @@
 # 示例图集 · Gallery
 
-　　想看重绘时改了哪些地方，可以先看[七组原图与重绘对照](COMPARISONS.md)。下方离线示例包含 12 张图。<br>
-　　[下载完整离线示例包](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-examples-v1.1.1.zip)，解压后打开 `index.html`。每一张都包含独立编辑页、SVG、PPTX、PDF、PNG、重放用 JSON 和检查结果。先看每一幅图要回答的问题，再选一个例子复用。<br>
+　　[12 组原图与重绘](COMPARISONS.zh-CN.md)按小红书图文和视频顺序展示。下方 12 个可复用示例另含源文件，选图与对照图集有所不同。<br>
+　　[下载完整离线示例包](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-examples-v1.1.2.zip)，解压后打开 `index.html`。每一张都包含独立编辑页、SVG、PPTX、PDF、PNG、重放用 JSON 和检查结果。先看每一幅图要回答的问题，再选一个例子复用。<br>
 　　图中的文字、形状和材料为独立绘制的示意内容。下表列出论文依据和简化范围。资料包不包含论文截图或原文。
 
-[Compare the source figures and the redraws](COMPARISONS.md), or download the [offline gallery](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-examples-v1.1.1.zip), extract the ZIP and open `index.html`. Each folder contains a self-contained editor, a layered SVG, native PowerPoint, PDF, PNG, a recipe and an audit report. The examples below are independent schematic drawings.
+The [12 comparisons](COMPARISONS.md) follow the post and both videos. The 12 projects below are a separate collection with source files. Download the [offline gallery](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-examples-v1.1.2.zip), extract the ZIP and open `index.html`. Each folder contains a self-contained editor, a layered SVG, native PowerPoint, PDF, PNG, a recipe and an audit report. The examples below are independent schematic drawings.
 
 | Example | What to try | Source and scope |
 |---|---|---|

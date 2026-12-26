@@ -8,8 +8,9 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-12688e?style=flat-square)](scripts/requirements.txt)
 [![MIT](https://img.shields.io/badge/Code-MIT-158175?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/JWM0203/PaperFigureStudio?style=flat-square&logo=github&color=1b4560)](https://github.com/JWM0203/PaperFigureStudio/stargazers)
+<a href="https://www.xiaohongshu.com/discovery/item/6b2f86e4000000000f02b93c?source=webshare&xhsshare=pc_web&xsec_token=ABMx2OSXOjbcbJrN-_3-wYbSUsxgkejmIECejR-mYnGpU=&xsec_source=pc_share"><img src="https://img.shields.io/badge/小红书-12组重绘-ff2442?style=flat-square&logo=xiaohongshu&logoColor=white" alt="小红书｜12组科研图重绘对照"></a>
 
-**English** · [简体中文](README.zh-CN.md) · [Install](#install) · [Explore a cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html) · [12 examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-examples-v1.1.1.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip)
+**English** · [简体中文](README.zh-CN.md) · [Install](#install) · [Explore a cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/Silicon-section.html) · [Reusable examples](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-examples-v1.1.2.zip) · [Get the skill](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/paper-figure-studio-v1.1.2.zip)
 
 </div>
 
@@ -21,18 +22,18 @@ For a paper that introduces a new branch, attach the methods section and try thi
 
 <div align="center">
 
-[![Compare the paper figures with a Swin-T redraw and two views of a silicon particle. Open the 36-second English video.](docs/media/compare/cover-en.png)](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-en.mp4)
+<a href="https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-1.1.2-en.mp4"><img src="docs/media/compare/cover-en.png" width="530" alt="12 figures, redrawn. Download the 60-second English video."></a>
 
-**[English video · 36 s](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-en.mp4)** · [中文视频](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-zh-CN.mp4) · [All seven comparisons and credits](docs/COMPARISONS.md)
+**[English video · 60 s](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-1.1.2-en.mp4)** · [中文视频](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-1.1.2-zh-CN.mp4) · [All 12 comparisons](docs/COMPARISONS.md) · [Download the HD images](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-comparisons-en-v1.1.2.zip)
 
 </div>
 
 <details>
-<summary>Play a silent preview here · seven figures in 36 seconds</summary>
+<summary>Play the 60-second silent preview of all 12 comparisons</summary>
 
-![Animated comparison of four computer science and three materials illustrations, each followed by a close-up](docs/media/compare/preview-en.webp)
+<p align="center"><img src="docs/media/compare/preview-en.webp" width="432" alt="Video preview of twelve original figures alongside their redraws"></p>
 
-[Download the 1080p video with audio](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-en.mp4) · [Read the stills at your own pace](docs/COMPARISONS.md)
+[Download the English video with audio](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-1.1.2-en.mp4) · [Timestamps and sources](docs/COMPARISONS.md#credits)
 
 </details>
 
@@ -47,31 +48,37 @@ For a paper that introduces a new branch, attach the methods section and try thi
 
 Vector figures and PPTX export run on CPU. Physical rendering requires a compatible NVIDIA GPU. Open the generated `edit.html` offline to adjust labels, positions and colors, then save the source for the next export.
 
-## Original figures and redraws
+## 12 original figures and redraws
 
-The skill keeps a continuous computation in one drawing. Labels sit beside the objects they explain. Alignment and arrows separate branches without nested boxes. Panel letters are reserved for views that need individual references.
+Labels sit beside the layers or data they explain. Arrows name what they carry. Sections and enlarged views reveal hidden structures. These comparisons follow the same order as the Xiaohongshu post and both videos. Select any image to enlarge it.
 
-![PagedAttention block translation in the paper and in a redraw with the two generated tokens in orange](docs/media/compare/paged.png)
+<p align="center">
+<a href="docs/media/compare/en/01-attention.png"><img src="docs/media/compare/en/01-attention.png" width="32%" alt="01 · Multi-head attention · One attention head expanded into its matrix operations"></a>
+<a href="docs/media/compare/en/02-silicon.png"><img src="docs/media/compare/en/02-silicon.png" width="32%" alt="02 · Silicon anode · A silicon particle shown in an exploded view and a section through both voids"></a>
+<a href="docs/media/compare/en/03-swin.png"><img src="docs/media/compare/en/03-swin.png" width="32%" alt="03 · Swin Transformer · Fixed regions before and after a window shift"></a>
+<br>
+<a href="docs/media/compare/en/04-opal.png"><img src="docs/media/compare/en/04-opal.png" width="32%" alt="04 · Inverse opal · Template spheres and a section through the connected pores"></a>
+<a href="docs/media/compare/en/05-reflexion.png"><img src="docs/media/compare/en/05-reflexion.png" width="32%" alt="05 · Reflexion · Two attempts aligned to show how the lamp location guides the next action"></a>
+<a href="docs/media/compare/en/06-paged.png"><img src="docs/media/compare/en/06-paged.png" width="32%" alt="06 · PagedAttention · A generated word linked to its logical block and physical memory slot"></a>
+<br>
+<a href="docs/media/compare/en/07-wall.png"><img src="docs/media/compare/en/07-wall.png" width="32%" alt="07 · Pore wall coating · Coatings on both sides of a pore wall seen in the same section"></a>
+<a href="docs/media/compare/en/08-mip.png"><img src="docs/media/compare/en/08-mip.png" width="32%" alt="08 · Mip-NeRF · Point samples and conical frustums on aligned rays"></a>
+<a href="docs/media/compare/en/09-camel.png"><img src="docs/media/compare/en/09-camel.png" width="32%" alt="09 · CAMEL · Instructions, replies and history along two timelines"></a>
+<br>
+<a href="docs/media/compare/en/10-cell.png"><img src="docs/media/compare/en/10-cell.png" width="32%" alt="10 · Solid-state cell · Electrode order, electrolyte particles and cathode grains"></a>
+<a href="docs/media/compare/en/11-interface.png"><img src="docs/media/compare/en/11-interface.png" width="32%" alt="11 · Lithium metal interface · A separate model of the two thin layers at the lithium surface"></a>
+<a href="docs/media/compare/en/12-transformer.png"><img src="docs/media/compare/en/12-transformer.png" width="32%" alt="12 · Cross-attention · The path from the encoder output to cross-attention in the decoder"></a>
+</p>
 
-**Check a memory address.** One orange line connects *brought* to logical block 2 and physical block 3. [Kwon et al., Fig. 6](https://arxiv.org/abs/2309.06180v1) · [Full-size redraw](docs/media/paged.png)
+[Full-size comparisons](docs/COMPARISONS.md) · [Sources and notes](docs/COMPARISONS.md#credits) · [Download the English images](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-comparisons-en-v1.1.2.zip) · [Drawing principles](references/design.md)
 
-![Reflexion feedback diagram beside two aligned attempts to inspect a mug under a desk lamp](docs/media/compare/reflexion.png)
-
-**See how memory changes a decision.** The two attempts line up. The return arrow records the lamp location, so readers can see how that memory guides the next action. [Shinn et al., Figs. 2a and 5](https://arxiv.org/abs/2303.11366v4) · [Full-size redraw](docs/media/reflexion.png)
-
-![An array of template spheres and a front cut through the interconnected pores of the inverse opal](docs/media/compare/opal.png)
-
-**Look beneath a surface.** The section exposes openings between neighboring pores. A [separate detail](docs/COMPARISONS.md#wall) shows the coating on both sides of a pore wall. Openings and film thicknesses are exaggerated for clarity. [Hedrich et al., Fig. 1](https://doi.org/10.1021/acsami.4c10831) · [3D modeling notes](references/physical.md)
-
-[All seven comparisons](docs/COMPARISONS.md) · [Figure credits](docs/COMPARISONS.md#credits) · [12 reusable examples](docs/GALLERY.md) · [Drawing principles](references/design.md)
-
-The comparisons draw on six papers, including the [Swin Transformer](https://arxiv.org/abs/2103.14030v2) and [silicon particle](https://doi.org/10.1038/srep10908) on the cover. The [silicon model](assets/recipes/shell.yml) uses schematic dimensions. The two inverse opal views are extra demonstrations in the videos and comparison gallery.
+The image pack contains the cover, 12 comparison plates and credits. To work with source files, use the separate [offline examples](docs/GALLERY.md). That collection includes the editor and a different selection of figures.
 
 ## Install
 
-Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/paper-figure-studio-v1.1.1.zip) under the project’s `.agents/skills/` folder. Check that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Install the dependencies below in the Python environment Codex uses. You can also run the CLI directly from a clone.
+Unpack the [skill ZIP](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/paper-figure-studio-v1.1.2.zip) under the project’s `.agents/skills/` folder. Check that the entry point is `.agents/skills/paper-figure-studio/SKILL.md`. Install the dependencies below in the Python environment Codex uses. You can also run the CLI directly from a clone.
 
-To try an existing 3D figure, [download the offline cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/Silicon-section.html) and open it in your browser. You can inspect the rendered example without installing the renderer.
+To try an existing 3D figure, [download the offline cutaway](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/Silicon-section.html) and open it in your browser. You can inspect the rendered example without installing the renderer.
 
 ## Run the CLI
 
@@ -118,4 +125,4 @@ If you change the radii, update the leaders and radial strip to match. See the [
 
 ## Credits and license
 
-The design notes credit [PaperDraw](https://github.com/xzx34/PaperDraw) and two scientific-redrawing posts. See [sources and font origins](references/sources.md). Project code and original recipes are under the [MIT license](LICENSE). The included [Lexend](assets/fonts/Lexend-OFL.txt) and [Roboto Serif](assets/fonts/RobotoSerif-OFL.txt) files retain their SIL Open Font Licenses. For the paper figures shown here and in both videos, see the [figure credits](docs/COMPARISONS.md#credits) and [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). Other third-party materials retain their own terms.
+The design notes credit [PaperDraw](https://github.com/xzx34/PaperDraw) and two scientific-redrawing posts. See [sources and font origins](references/sources.md). Project code and original recipes are under the [MIT license](LICENSE). The included [Lexend](assets/fonts/Lexend-OFL.txt) and [Roboto Serif](assets/fonts/RobotoSerif-OFL.txt) files retain their SIL Open Font Licenses. The original figures in the gallery, image packs and videos retain their own terms. See the [sources and adaptation notes](docs/COMPARISONS.md#credits). Comparisons 10 and 11 use one supplied battery reference whose original publication is unconfirmed.

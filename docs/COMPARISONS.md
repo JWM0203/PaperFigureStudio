@@ -1,83 +1,109 @@
-# 七组原图与重绘 · Seven figures redrawn
+# 12 scientific figures, redrawn
 
-[中文演示，36 秒](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-zh-CN.mp4) · [English video, 36 s](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.1/PaperFigureStudio-1.1.1-en.mp4) · [Credits and terms](#credits) · [12 downloadable studies](GALLERY.md)
+[Home](../README.md) · [简体中文](COMPARISONS.zh-CN.md) · [60-second video](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-1.1.2-en.mp4) · [English images](https://github.com/JWM0203/PaperFigureStudio/releases/download/v1.1.2/PaperFigureStudio-comparisons-en-v1.1.2.zip) · [Credits](#credits)
 
-　　每一组左边是论文原图节选，右边是依据论文重新画的示意图。时间对应中英文视频。点开图片可放大，文末列出原文链接与许可。
+The gallery follows the Xiaohongshu post and both videos. The opening two seconds show the cover with details from 02, 03 and 04. Each timestamp marks the start of a comparison. Select an image to see it at full resolution.
 
-The left column reproduces selected paper figures. The right column shows a new schematic interpretation. Times match both videos. Open any image for a closer look.
+<a id="attention"></a>
 
-## 00:00 · Swin Transformer
+## 01 · Multi-head attention · 00:02
 
-![Architecture and shifted windows in Swin-T, compared with a network drawn as feature stacks above two aligned grids](media/compare/swin.png)
+Eight heads appear side by side. A small synthetic example illustrates the calculation inside one head. [Vaswani et al. (2017), *Attention Is All You Need*, Fig. 2](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=4)
 
-　　让网格保持原位，平移橙色窗口。框内出现四种颜色，读者就能看出这次注意力计算跨过了哪些旧边界。上排的块数按 Swin-T 标注。下排用简化的 8 × 8 网格演示平移。
+[![01 · Multi-head attention · One attention head expanded into its matrix operations](media/compare/en/01-attention.png)](media/compare/en/01-attention.png)
 
-Keep the grid in place and shift the outline across four regions. The stack depths are 2, 2, 6 and 2. The 8 × 8 grid illustrates the operation at a smaller scale. [Liu et al., Figs. 3a and 2](https://arxiv.org/abs/2103.14030v2) · [Redraw](media/swin.png)
+<a id="silicon"></a>
 
-## 00:06 · 双空腔硅颗粒 · Silicon particle
+## 02 · Silicon anode · 00:07
 
-![The final two preparation stages beside an exploded view and a frontal section through both voids](media/compare/silicon.png)
+The exploded view identifies the materials. A section through the same radii shows the gaps on either side of the silica shell. Dimensions and offsets are schematic. [Yang et al. (2015), *Scientific Reports*, Fig. 1a](https://doi.org/10.1038/srep10908)
 
-　　左图只取刻蚀前后的两个阶段。重绘时先拆开辨认材料，再用相同的半径画正剖面。青色二氧化硅层内外各有一处空腔。半径、颜色和拆解距离只作示意。
+[![02 · Silicon anode · A silicon particle shown in an exploded view and a section through both voids](media/compare/en/02-silicon.png)](media/compare/en/02-silicon.png)
 
-The excerpt shows the last two stages of Fig. 1a. The exploded view identifies the materials. The assembled section shows a void on each side of the silica shell. Dimensions and display offsets are illustrative. [Yang et al., Fig. 1a](https://doi.org/10.1038/srep10908) · [Redraw](media/shell.png) · [Recipe](../assets/recipes/shell.yml)
+<a id="swin"></a>
 
-## 00:11 · PagedAttention
+## 03 · Swin Transformer · 00:12
 
-![One request with logical blocks 0, 1 and 2 mapped to physical blocks 7, 1 and 3](media/compare/paged.png)
+The four Swin-T stages sit above a simplified grid. The orange window shifts two cells along each axis while the region colors stay fixed. [Liu et al. (2021), *Swin Transformer*, Figs. 3a & 2](https://arxiv.org/abs/2103.14030v2)
 
-　　输入词和新生成的词用两种颜色区分。读到 brought 时，可以沿橙线核对它从逻辑块 2 映射到物理块 3。词序、地址和占用量都沿用论文示例。
+[![03 · Swin Transformer · Fixed regions before and after a window shift](media/compare/en/03-swin.png)](media/compare/en/03-swin.png)
 
-The two newly generated tokens share one accent color. Follow *brought* to physical block 3. Token order, addresses and occupancy follow the paper's worked example. [Kwon et al., Fig. 6](https://arxiv.org/abs/2309.06180v1) · [Redraw](media/paged.png)
+<a id="opal"></a>
 
-## 00:16 · Reflexion
+## 04 · Inverse opal · 00:16.5
 
-![Agent feedback diagram and a two-trial illustration of the desk lamp task](media/compare/reflexion.png)
+Template spheres and cavities share a set of centers. The enlarged openings show how neighboring pores connect. [Hedrich et al. (2024), *ACS Applied Materials & Interfaces*, Fig. 1a (ii–iii)](https://doi.org/10.1021/acsami.4c10831)
 
-　　图 2a 的回路和图 5 的动作记录来自同一篇论文。重绘保留两次尝试，把台灯所在的位置写到记忆回路上。桌面场景为示意，行动记录经过精简。
+[![04 · Inverse opal · Template spheres and a section through the connected pores](media/compare/en/04-opal.png)](media/compare/en/04-opal.png)
 
-Align two attempts at the same task. The return arrow carries the remembered lamp location into the next attempt. The desk scenes condense the trajectory in Fig. 5. [Shinn et al., Figs. 2a and 5](https://arxiv.org/abs/2303.11366v4) · [Redraw](media/reflexion.png)
+<a id="reflexion"></a>
 
-## 00:21 · CAMEL
+## 05 · Reflexion · 00:21
 
-![A role-playing framework and a two-column sequence of instructions and replies](media/compare/camel.png)
+Two attempts start in the same place. The feedback loop carries the lamp location into the second attempt. The task trajectory is condensed. [Shinn et al. (2023), *Reflexion*, Figs. 2a & 5](https://arxiv.org/abs/2303.11366v4)
 
-　　角色固定在两列，时间向下推进，指令和回复沿相反方向传递。只保留前两轮交流，列间距离不表示耗时。
+[![05 · Reflexion · Two attempts aligned to show how the lamp location guides the next action](media/compare/en/05-reflexion.png)](media/compare/en/05-reflexion.png)
 
-Read downward through two exchanges. The participants stay in their columns while arrows alternate direction. The dialogue is condensed and the code fragments are illustrative. [Li et al., Fig. 1 and Eqs. 1–4](https://arxiv.org/abs/2303.17760v2) · [Redraw](media/camel.png)
+<a id="paged"></a>
 
-## 00:26 · 反蛋白石 · Inverse opal
+## 06 · PagedAttention · 00:26
 
-![A polymer sphere template and the cavities left after template removal, shown with a cut through the front row](media/compare/opal.png)
+The word *brought* maps from logical block 2 to physical block 3. The word order and block addresses follow the worked example. [Kwon et al. (2023), *PagedAttention*, Fig. 6](https://arxiv.org/abs/2309.06180v1)
 
-　　前后两幅重绘使用同一组球心。固定视角，切开前排孔壁，露出连通孔腔的小窗。模型使用理想排列，孔窗经过放大。
-
-The two views share the same sphere centers. A cut through the front row reveals openings into neighboring pores. The idealized packing and enlarged openings illustrate the geometry. [Hedrich et al., Fig. 1a, ii–iii](https://doi.org/10.1021/acsami.4c10831)
+[![06 · PagedAttention · A generated word linked to its logical block and physical memory slot](media/compare/en/06-paged.png)](media/compare/en/06-paged.png)
 
 <a id="wall"></a>
 
-## 00:31 · 孔壁沉积 · Coating both sides of a pore wall
+## 07 · Pore wall coating · 00:31
 
-![Deposition on the two faces of a shell and a section exposing two orange bands](media/compare/wall.png)
+The same section shows both surfaces of the pore wall across three stages. Film thicknesses are schematic. [Hedrich et al. (2024), *ACS Applied Materials & Interfaces*, Fig. 1b](https://doi.org/10.1021/acsami.4c10831)
 
-　　把原图里的孔壁单独拿出来画，固定切口朝向。原始孔壁、双面沉积、继续覆盖三步并排看，末图中的两条橙带分别对应两侧的氧化铁层。颜色和膜厚只作示意。
+[![07 · Pore wall coating · Coatings on both sides of a pore wall seen in the same section](media/compare/en/07-wall.png)](media/compare/en/07-wall.png)
 
-The cut plane stays fixed across the bare wall, the coated wall and the final overlayer. Two orange bands trace the iron oxide on opposite faces. Layer thicknesses are exaggerated. [Hedrich et al., Fig. 1b](https://doi.org/10.1021/acsami.4c10831)
+<a id="mip"></a>
+
+## 08 · Mip-NeRF · 00:36
+
+Aligned rays make the sampling volume of a conical frustum visible beside a point sample. Colors and scale are illustrative. [Barron et al. (2021), *Mip-NeRF*, Fig. 1](https://arxiv.org/abs/2103.13415)
+
+[![08 · Mip-NeRF · Point samples and conical frustums on aligned rays](media/compare/en/08-mip.png)](media/compare/en/08-mip.png)
+
+<a id="camel"></a>
+
+## 09 · CAMEL · 00:40.5
+
+Two timelines separate instructions and replies. A condensed two-turn exchange shows the growing history. [Li et al. (2023), *CAMEL*, Fig. 1 & Eqs. 1–4](https://arxiv.org/abs/2303.17760v2)
+
+[![09 · CAMEL · Instructions, replies and history along two timelines](media/compare/en/09-camel.png)](media/compare/en/09-camel.png)
+
+<a id="cell"></a>
+
+## 10 · Solid-state cell · 00:45
+
+The electrode order follows the supplied reference. Separate solids represent the electrolyte particles and cathode grains. Their positions are schematic. Supplied solid-state battery reference, cell. Publication unconfirmed.
+
+[![10 · Solid-state cell · Electrode order, electrolyte particles and cathode grains](media/compare/en/10-cell.png)](media/compare/en/10-cell.png)
+
+<a id="interface"></a>
+
+## 11 · Lithium metal interface · 00:50
+
+A separate local model locates the lithium nitride-rich layer and the lithium fluoride-rich layer. Thicknesses are illustrative. Supplied solid-state battery reference, lithium interface. Publication unconfirmed.
+
+[![11 · Lithium metal interface · A separate model of the two thin layers at the lithium surface](media/compare/en/11-interface.png)](media/compare/en/11-interface.png)
+
+<a id="transformer"></a>
+
+## 12 · Cross-attention · 00:55
+
+The encoder and decoder run horizontally so that the reader can trace encoder outputs into cross-attention. The masks illustrate visibility. [Vaswani et al. (2017), *Attention Is All You Need*, Fig. 1](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=3)
+
+[![12 · Cross-attention · The path from the encoder output to cross-attention in the decoder](media/compare/en/12-transformer.png)](media/compare/en/12-transformer.png)
 
 ## Credits
 
-　　下列论文的图版按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 引用。首页、图集及视频对原图做了节选、缩放与并排排版，视频另加动态圈注。右栏重绘调整了构图、视角、颜色和标注，部分案例合并了同一篇论文内的多个图示。原图保留上述许可，项目代码的许可另见 [MIT](../LICENSE)。<br>
-　　离线图集收录前五组的重绘。两组反蛋白石案例只用于展示绘图方法。所有三维视图均为结构示意，不能用来推算实测尺寸或材料性能。
+Each caption identifies the source and figure number where known. Comparison 02 uses Yang et al., Fig. 1a. Comparisons 04 and 07 use Hedrich et al., Fig. 1a and Fig. 1b. Those excerpts are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Excerpts are cropped and resized. The videos add temporary highlights. The redraws change viewpoints, colors, labels and layout.
 
-Paper figures are excerpted under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The README covers, plates and videos crop, resize and juxtapose those excerpts. The videos add temporary highlights. Paper Figure Studio redrew the right-hand illustrations with changed layouts, colors, viewpoints and annotations as described above. The source figures retain their CC BY 4.0 terms. The [MIT license](../LICENSE) applies separately to project code. No author endorsement is implied.
+Comparisons 10 and 11 share a supplied battery reference whose original publication is unconfirmed. Schematic dimensions, textures and toy calculations carry no experimental meaning. Source figures retain their respective terms. The [MIT license](../LICENSE) covers the code and original recipes.
 
-The first five redraws are in the [offline gallery](GALLERY.md). The two inverse opal comparisons are additional demonstrations. Renderings convey structure only. They provide no measured dimensions or performance data.
-
-- Z. Liu et al. (2021). [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030v2). Figs. 3a and 2.
-- L. Y. Yang et al. (2015). [Dual yolk-shell structure of carbon and silica-coated silicon for high-performance lithium-ion batteries](https://doi.org/10.1038/srep10908). *Scientific Reports* 5, 10908. [Fig. 1a](https://www.nature.com/articles/srep10908/figures/1), final two steps.
-- W. Kwon et al. (2023). [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180v1). Fig. 6.
-- N. Shinn et al. (2023). [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366v4). Fig. 2a, with a condensed interpretation of Fig. 5.
-- G. Li et al. (2023). [CAMEL: Communicative Agents for “Mind” Exploration of Large Language Model Society](https://arxiv.org/abs/2303.17760v2). Fig. 1, with notation from Eqs. 1–4.
-- C. Hedrich et al. (2024). [Enhanced Photocatalytic Properties and Photoinduced Crystallization of TiO₂–Fe₂O₃ Inverse Opals Fabricated by Atomic Layer Deposition](https://doi.org/10.1021/acsami.4c10831). *ACS Applied Materials & Interfaces*. Fig. 1a (ii–iii) and Fig. 1b.
-
-[English](../README.md) · [简体中文](../README.zh-CN.md) · [Design notes](../references/design.md)
+[Reusable examples](GALLERY.md) · [Drawing principles](../references/design.md) · [Home](../README.md)
